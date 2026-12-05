@@ -1,0 +1,15 @@
+services:
+  auth:
+    build: .
+    image: lab4-python:local
+    # HTTP доступен только на локальном компьютере.
+    ports:
+      - "127.0.0.1:4281:4281"
+    volumes:
+      - ./data:/app/data
+    command: ["python", "-m", "task3", "--host", "0.0.0.0"]
+  tests:
+    build: .
+    image: lab4-python:local
+    profiles: ["checks"]
+    command: ["python", "-m", "unittest", "discover", "-s", "tests", "-v"]

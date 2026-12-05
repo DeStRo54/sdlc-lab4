@@ -1,0 +1,10 @@
+*
+!requirements.txt
+!task1/
+!task1/**
+!task3/
+!task3/**
+!tests/
+!tests/**
+**/__pycache__/
+**/*.pyc
